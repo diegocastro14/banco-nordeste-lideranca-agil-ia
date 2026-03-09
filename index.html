@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liderança Ágil e Data Driven na Era da IA - Banco do Nordeste</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #C41E3A;
+            --primary-light: #E63946;
+            --primary-dark: #8B1528;
+            --neutral-dark: #0F1419;
+            --neutral-light: #F8F9FA;
+            --accent: #00A878;
+            --accent-light: #2EC4B6;
+            --text-primary: #FFFFFF;
+            --text-secondary: #E0E0E0;
+            --text-muted: #A0A0A0;
+
+            --font-display: 'Inter', 'Outfit', system-ui;
+            --font-body: 'Inter', system-ui;
+
+            --gradient-hero: linear-gradient(135deg, #C41E3A 0%, #8B1528 50%, #0F1419 100%);
+            --gradient-accent: linear-gradient(135deg, #00A878 0%, #2EC4B6 100%);
+            --gradient-section: linear-gradient(180deg, #0F1419 0%, #1A1F28 100%);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--neutral-dark);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-section);
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 80px;
+            position: relative;
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Background Patterns */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(196, 30, 58, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 168, 120, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        /* Header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .slide-number {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .slide-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            max-width: 90%;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .accent-text {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .primary-text {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        /* Cards & Elements */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(196, 30, 58, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .card-content {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* List Styles */
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 24px;
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        .list-item::before {
+            content: '▸';
+            color: var(--accent);
+            margin-right: 20px;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        /* Three Columns */
+        .three-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .column {
+            text-align: center;
+        }
+
+        .column-number {
+            font-size: 64px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .column-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .column-text {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative;
+            padding-left: 60px;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--neutral-dark);
+            box-shadow: 0 0 20px rgba(0, 168, 120, 0.3);
+        }
+
+        .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        /* Workshop Section */
+        .workshop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .workshop-block {
+            background: rgba(196, 30, 58, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .workshop-block.accent {
+            background: rgba(0, 168, 120, 0.1);
+            border-left-color: var(--accent);
+        }
+
+        .workshop-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .workshop-list {
+            list-style: none;
+        }
+
+        .workshop-list li {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .workshop-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Ending Slide */
+        .ending-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .contact-item strong {
+            color: var(--text-primary);
+            margin-right: 20px;
+            min-width: 120px;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Cover Slide Special */
+        .slide-cover {
+            background: var(--gradient-hero);
+            justify-content: center;
+            text-align: left;
+        }
+
+        .slide-cover h1 {
+            font-size: 96px;
+            margin-bottom: 20px;
+        }
+
+        .slide-cover .subtitle {
+            font-size: 28px;
+            margin-bottom: 60px;
+        }
+
+        .cover-cta {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Grid for intro slides */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .grid-item h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .grid-item p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 01: Cover -->
+        <div class="slide slide-cover active">
+            <div class="slide-content">
+                <div>
+                    <div class="logo">BANCO DO NORDESTE</div>
+                    <h1>Liderança Ágil e<br>Data Driven</h1>
+                    <p class="subtitle">Na Era da Inteligência Artificial</p>
+                    <p style="font-size: 18px; max-width: 70%; color: var(--text-secondary); margin-bottom: 0;">Um novo modelo de liderança para colaboradores e empresas que prosperam em cenários de transformação contínua.</p>
+                </div>
+                <div>
+                    <span class="ending-badge">PALESTRA + WORKSHOP</span>
+                    <p style="font-size: 18px; color: var(--text-secondary); margin-top: 30px;">2 horas de aprendizado prático e imersivo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 02: Por Que Agora? -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">CONTEXTO</div>
+                <div class="slide-number">02</div>
+            </div>
+            <div class="slide-main">
+                <h2>Por Que Agora?</h2>
+                <div class="grid-2">
+                    <div class="grid-item">
+                        <h3>O Cenário Mudou</h3>
+                        <p>A inteligência artificial não é mais tecnologia. É <span class="accent-text">competência de liderança</span>. O Banco do Nordeste enfrenta um novo desafio: colaboradores que precisam tomar decisões mais rápido, com mais dados, em um contexto de incerteza constante.</p>
+                    </div>
+                    <div class="grid-item">
+                        <h3>A Urgência</h3>
+                        <p>Empresas que dominam a inteligência artificial e a agilidade <span class="accent-text">crescem 3x mais rápido</span>. Mas isso exige um novo tipo de liderança: aquela que empodera, que comunica com dados, que adapta estratégias em tempo real.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 03: Os Três Pilares -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">FUNDAMENTOS</div>
+                <div class="slide-number">03</div>
+            </div>
+            <div class="slide-main">
+                <h2>Os Três Pilares da Transformação</h2>
+                <div class="three-columns">
+                    <div class="column">
+                        <div class="column-number">01</div>
+                        <div class="column-title">Mindset Ágil</div>
+                        <div class="column-text">
+                            Pensar em iterações, não em perfeição. Aprender constantemente e adaptação como identidade corporativa.
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="column-number">02</div>
+                        <div class="column-title">Data-Driven</div>
+                        <div class="column-text">
+                            Decisões baseadas em dados, não em opiniões. Métrica, análise e evidência como base da estratégia.
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="column-number">03</div>
+                        <div class="column-title">Liderança Humanizada</div>
+                        <div class="column-text">
+                            Tecnologia potencializa pessoas. Líderes que empoderam, que ouvem e que construem confiança.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 04: Novo Cenário AI -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">VISÃO</div>
+                <div class="slide-number">04</div>
+            </div>
+            <div class="slide-main">
+                <h2>O Novo Cenário da Inteligência Artificial</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Ontem: Automação</div>
+                            <div class="timeline-desc">Máquinas fazem tarefas repetitivas. Liderança = controle de processos.</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Hoje: Inteligência Aumentada</div>
+                            <div class="timeline-desc">IA trabalha AO LADO dos colaboradores. Liderança = empoderar e guiar.</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Amanhã: Decisão Aumentada</div>
+                            <div class="timeline-desc">IA e dados informam estratégia. Liderança = visão, adaptabilidade, propósito.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 05: Fundamentos da Liderança Ágil -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">LIDERANÇA</div>
+                <div class="slide-number">05</div>
+            </div>
+            <div class="slide-main">
+                <h2>Fundamentos de uma Liderança Ágil</h2>
+                <div class="list-item">
+                    <span><strong>Velocidade com Propósito:</strong> Tomar decisões rápido sem perder o foco no objetivo maior.</span>
+                </div>
+                <div class="list-item">
+                    <span><strong>Empowerment Real:</strong> Dar autonomia aos colaboradores para experimentar, errar e aprender.</span>
+                </div>
+                <div class="list-item">
+                    <span><strong>Transparência de Dados:</strong> Compartilhar informações, métricas e decisões com clareza.</span>
+                </div>
+                <div class="list-item">
+                    <span><strong>Adaptabilidade Contínua:</strong> Estar pronto para mudar de estratégia quando a realidade muda.</span>
+                </div>
+                <div class="list-item">
+                    <span><strong>Cultura de Aprendizado:</strong> Falhas são feedbacks. Erros são oportunidades.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 06: Mindset Ágil -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">MINDSET</div>
+                <div class="slide-number">06</div>
+            </div>
+            <div class="slide-main">
+                <h2>Mindset Ágil e Adaptabilidade</h2>
+                <p style="margin-bottom: 40px;">Um líder ágil não pensa em soluções perfeitas. Pensa em <span class="primary-text">ciclos de aprendizado.</span></p>
+
+                <div class="workshop-grid">
+                    <div class="workshop-block">
+                        <div class="workshop-title">Mentalidade Tradicional</div>
+                        <ul class="workshop-list">
+                            <li>Planejamento = certeza</li>
+                            <li>Erro = fracasso</li>
+                            <li>Mudança = problema</li>
+                            <li>Controle = sucesso</li>
+                            <li>Resistência ao novo</li>
+                        </ul>
+                    </div>
+                    <div class="workshop-block accent">
+                        <div class="workshop-title">Mentalidade Ágil</div>
+                        <ul class="workshop-list">
+                            <li>Planejamento = hipótese</li>
+                            <li>Erro = aprendizado</li>
+                            <li>Mudança = oportunidade</li>
+                            <li>Confiança = sucesso</li>
+                            <li>Curiosidade ativa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 07: Cultura Data-Driven -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">DECISÃO</div>
+                <div class="slide-number">07</div>
+            </div>
+            <div class="slide-main">
+                <h2>Cultura Data-Driven: Decisão Orientada por Dados</h2>
+                <p>No Banco do Nordeste, <span class="accent-text">cada decisão importante deve responder 3 perguntas:</span></p>
+
+                <div class="three-columns" style="margin-top: 60px;">
+                    <div class="column">
+                        <div style="font-size: 48px; margin-bottom: 20px;">📊</div>
+                        <div class="column-title">Qual é a Métrica?</div>
+                        <div class="column-text">Como vou medir se a decisão funcionou?</div>
+                    </div>
+                    <div class="column">
+                        <div style="font-size: 48px; margin-bottom: 20px;">🔍</div>
+                        <div class="column-title">Qual é a Evidência?</div>
+                        <div class="column-text">Que dados suportam essa escolha?</div>
+                    </div>
+                    <div class="column">
+                        <div style="font-size: 48px; margin-bottom: 20px;">⏱️</div>
+                        <div class="column-title">Qual é o Prazo?</div>
+                        <div class="column-text">Quando vamos validar e pivotear se necessário?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 08: Competências Digitais -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">COMPETÊNCIAS</div>
+                <div class="slide-number">08</div>
+            </div>
+            <div class="slide-main">
+                <h2>5 Competências do Líder na Era Digital</h2>
+
+                <div class="list-item">
+                    <span><strong>Inteligência Artificial Básica:</strong> Entender o que é IA, suas limitações e aplicações reais.</span>
+                </div>
+                <div class="list-item">
+                    <span><strong>Literacia de Dados:</strong> Ler, interpretar e comunicar insights de dados.</span>
+                </div>
+                <div class="list-item">
+                    <span><strong>Comunicação Digital:</strong> Ser claro, conciso e persuasivo em qualquer canal.</span>
+                </div>
+                <div class="list-item">
+                    <span><strong>Inteligência Emocional Aumentada:</strong> Liderar pessoas e máquinas com empatia e propósito.</span>
+                </div>
+                <div class="list-item">
+                    <span><strong>Aprendizado Contínuo:</strong> Cultivar mentalidade de crescimento permanente.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 09: Transformação e Evolução -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">JORNADA</div>
+                <div class="slide-number">09</div>
+            </div>
+            <div class="slide-main">
+                <h2>Transformação e Evolução Contínua</h2>
+                <p>A transformação não é um projeto com fim. É uma <span class="accent-text">capacidade permanente.</span></p>
+
+                <div class="timeline" style="margin-top: 50px;">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Mês 1-2: Consciência</div>
+                            <div class="timeline-desc">Equipes entendem o novo cenário e a necessidade de mudança.</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Mês 3-4: Experimentação</div>
+                            <div class="timeline-desc">Pilotos em pequenos times testam novas práticas e ferramentas.</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Mês 5+: Escala</div>
+                            <div class="timeline-desc">Práticas comprovadas se expandem. Ciclo de aprendizado continua.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Workshop - Parte 1 (Estrutura) -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">WORKSHOP</div>
+                <div class="slide-number">10</div>
+            </div>
+            <div class="slide-main">
+                <h2>Workshop: 60 Minutos de Aprendizado Prático</h2>
+                <p style="margin-bottom: 40px;">Estrutura interativa dividida em 4 blocos de aprendizado e aplicação imediata.</p>
+
+                <div class="workshop-grid">
+                    <div class="workshop-block">
+                        <div class="workshop-title">📋 Bloco 1: Diagnóstico (15 min)</div>
+                        <ul class="workshop-list">
+                            <li>Exercício: "Qual é meu estilo de liderança hoje?"</li>
+                            <li>Auto-avaliação de agilidade</li>
+                            <li>Identificar gaps pessoais</li>
+                        </ul>
+                    </div>
+                    <div class="workshop-block accent">
+                        <div class="workshop-title">🔧 Bloco 2: Ferramentas Práticas (15 min)</div>
+                        <ul class="workshop-list">
+                            <li>Template: "3 Perguntas Data-Driven"</li>
+                            <li>Framework: Decisão Ágil</li>
+                            <li>Exercício em grupo: aplicar no caso real</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="workshop-grid">
+                    <div class="workshop-block">
+                        <div class="workshop-title">💡 Bloco 3: Casos Reais (15 min)</div>
+                        <ul class="workshop-list">
+                            <li>Histórias de líderes ágeis</li>
+                            <li>Desafios reais e soluções</li>
+                            <li>Discussão: "Como aplicar em nosso contexto?"</li>
+                        </ul>
+                    </div>
+                    <div class="workshop-block accent">
+                        <div class="workshop-title">🎯 Bloco 4: Plano Pessoal (15 min)</div>
+                        <ul class="workshop-list">
+                            <li>Cada participante cria seu roteiro</li>
+                            <li>1 ação imediata</li>
+                            <li>1 métrica para medir progresso</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Resultados Esperados -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">IMPACTO</div>
+                <div class="slide-number">11</div>
+            </div>
+            <div class="slide-main">
+                <h2>Resultados Esperados</h2>
+                <p>Ao final desta jornada, colaboradores e líderes do Banco do Nordeste estarão preparados para:</p>
+
+                <div style="margin-top: 40px;">
+                    <div class="list-item">
+                        <span>✓ Tomar decisões 40% mais rápidas usando dados como base</span>
+                    </div>
+                    <div class="list-item">
+                        <span>✓ Adaptar estratégias em tempo real quando o contexto muda</span>
+                    </div>
+                    <div class="list-item">
+                        <span>✓ Liderar com confiança em um ambiente de incerteza</span>
+                    </div>
+                    <div class="list-item">
+                        <span>✓ Potencializar IA como ferramenta de amplificação humana</span>
+                    </div>
+                    <div class="list-item">
+                        <span>✓ Cultivar equipes mais engajadas e autônomas</span>
+                    </div>
+                </div>
+
+                <p style="margin-top: 60px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 40px; color: var(--accent);"><strong>Impacto Organizacional:</strong> Banco do Nordeste mais ágil, mais inteligente, mais preparado para o futuro.</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Próximas Etapas -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">AÇÃO</div>
+                <div class="slide-number">12</div>
+            </div>
+            <div class="slide-main">
+                <h2>Próximos Passos</h2>
+
+                <div class="three-columns" style="margin-top: 60px;">
+                    <div class="column">
+                        <div style="font-size: 36px; font-weight: 700; margin-bottom: 20px; color: var(--primary);">1</div>
+                        <div class="column-title">Implementação</div>
+                        <div class="column-text">Rollout para times piloto. Aprendizado e ajustes.</div>
+                    </div>
+                    <div class="column">
+                        <div style="font-size: 36px; font-weight: 700; margin-bottom: 20px; color: var(--accent);">2</div>
+                        <div class="column-title">Escalabilidade</div>
+                        <div class="column-text">Expansão para toda organização. Práticas consolidadas.</div>
+                    </div>
+                    <div class="column">
+                        <div style="font-size: 36px; font-weight: 700; margin-bottom: 20px; color: var(--primary);">3</div>
+                        <div class="column-title">Evolução</div>
+                        <div class="column-text">Ciclo contínuo. Aprendizado permanente.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Contato -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="logo">CONTATO</div>
+                <div class="slide-number">13</div>
+            </div>
+            <div class="slide-main">
+                <h2>Vamos Começar?</h2>
+                <p style="margin-top: 40px; font-size: 20px;">A transformação começa com uma conversa. Cada líder do Banco do Nordeste que adota essa mentalidade multiplica o impacto em sua área.</p>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>Facilitador:</strong>
+                        <span>Diego Castro | Especialista em Liderança Ágil e Transformação Digital</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Formato:</strong>
+                        <span>1h Palestra + 1h Workshop Interativo (Total: 2 horas)</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Público:</strong>
+                        <span>Lideranças, Gerentes, Coordenadores e Especialistas</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Próximas Datas:</strong>
+                        <span>A agendar conforme disponibilidade do Banco do Nordeste</span>
+                    </div>
+                </div>
+
+                <p style="margin-top: 60px; color: var(--accent); font-size: 18px; font-weight: 600;">Banco do Nordeste: Liderança Ágil como vantagem competitiva.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">←</button>
+        <button id="nextBtn" onclick="changeSlide(1)">→</button>
+    </div>
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">13</span>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+            document.getElementById('currentSlide').textContent = n + 1;
+
+            document.getElementById('prevBtn').disabled = n === 0;
+            document.getElementById('nextBtn').disabled = n === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
